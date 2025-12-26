@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yola-talk - TikTok Clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            overflow: hidden;
+        }
+        #root {
+            background-color: #000;
+            min-height: 100vh;
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        .video-container::-webkit-scrollbar {
+            display: none;
+        }
+        .snap-y {
+            scroll-snap-type: y mandatory;
+        }
+        .snap-start {
+            scroll-snap-align: start;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            animation: marquee 10s linear infinite;
+        }
+
+        /* Glitch Effect */
+        .effect-glitch {
+            animation: glitch 1s linear infinite;
+        }
+        @keyframes glitch {
+            2%, 64% { transform: translate(2px, 0) skew(0deg); }
+            4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+            62% { transform: translate(0, 0) skew(5deg); }
+        }
+        .effect-glitch::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,0,0,0.1);
+            mix-blend-mode: multiply;
+            pointer-events: none;
+            animation: glitch-color 0.5s linear infinite;
+        }
+        @keyframes glitch-color {
+            0% { background: rgba(255,0,0,0.1); }
+            50% { background: rgba(0,255,255,0.1); }
+            100% { background: rgba(255,0,0,0.1); }
+        }
+
+        /* VHS Effect */
+        .effect-vhs {
+            filter: contrast(120%) brightness(110%) saturate(80%) sepia(10%);
+            position: relative;
+        }
+        .effect-vhs::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 255, 0, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .effect-vhs::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            opacity: 0;
+            pointer-events: none;
+            animation: vhs-flicker 0.15s infinite;
+        }
+        @keyframes vhs-flicker {
+            0% { opacity: 0.1; }
+            50% { opacity: 0; }
+            100% { opacity: 0.1; }
+        }
+
+        /* Disco Effect */
+        .effect-disco {
+            animation: disco-hue 2s linear infinite;
+        }
+        @keyframes disco-hue {
+            from { filter: hue-rotate(0deg) saturate(150%); }
+            to { filter: hue-rotate(360deg) saturate(150%); }
+        }
+
+        /* Reaction Animation */
+        @keyframes float-up {
+            0% {
+                transform: translateY(0) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                transform: translateY(-50px) scale(1.2) rotate(15deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-400px) scale(1) rotate(-15deg);
+                opacity: 0;
+            }
+        }
+        .animate-float-up {
+            animation: float-up 1.5s ease-out forwards;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react-dom/client": "https://esm.sh/react-dom@^19.2.3/client",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@/": "./"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "Yola-talk",
+  "description": "A feature-rich TikTok clone powered by Gemini for intelligent video insights and conversation. Featuring a smooth vertical scroll feed, real-time interactions, and a smart AI sidekick.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
